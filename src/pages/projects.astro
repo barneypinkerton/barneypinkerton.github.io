@@ -6,95 +6,137 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <h1>Projects</h1>
     <p class="page-intro">A selection of technical projects involving machine learning, dashboard analytics, and predictive modelling. Each card includes a short description, a skills snapshot, and a link to explore the full work.</p>
 
-    <div class="card reveal">
-      <h2>Taste-Based A&amp;R Scouting</h2>
-      <div class="card-meta">Grant-Funded Research · Machine Learning · 2026–27</div>
-      <p>An A&amp;R scouting tool that listens before it looks at the numbers. Every morning it pulls the fastest-growing emerging artists from Chartmetric's API, fetches their top songs from Apple Music, and ranks them by how closely they sound like a label's taste – three playlists covering heavy, indie and experimental – using EffNet audio embeddings. A daily blind listening test mixes its picks with random artists to check whether it actually finds music I like; a four-week study is running now.</p>
+    <div class="projects-layout">
+      <nav class="projects-toc" aria-label="Projects">
+        <p class="projects-toc-title">Contents</p>
+        <ol>
+          <li><a href="#apple-music">Apple Music Dashboard</a></li>
+          <li><a href="#discogs">Discogs Recommender</a></li>
+          <li><a href="#aandr-ml">Taste-Based A&amp;R</a></li>
+          <li><a href="#shazam-clap">Shazam vs CLAP</a></li>
+        </ol>
+      </nav>
 
-      <div class="skills-list">
-        <span class="skill-tag">Python</span>
-        <span class="skill-tag">Chartmetric API</span>
-        <span class="skill-tag">Apple Music API</span>
-        <span class="skill-tag">Essentia EffNet Audio Embeddings</span>
-        <span class="skill-tag">SQLite</span>
-        <span class="skill-tag">Blind Evaluation Design</span>
+      <div class="projects-list">
+      <section class="card reveal" id="apple-music">
+        <h2>Apple Music Listening Analytics Dashboard</h2>
+        <div class="card-meta">Personal · Data Visualisation · 2025–26</div>
+        <p>My own "Wrapped", going back to 2017. Apple's data export is merged monthly into a SQLite star-schema warehouse (re-runnable, with guards against losing history), then flattened for a Tableau Public (i.e., free tier with limited functionality) dashboard: top songs, artists, albums and genres for any year or month against the one before, plus how I actually listen – skips, shuffle, completion and playlists by hour. Happy clicking!</p>
+
+        <div class="skills-list">
+          <span class="skill-tag">Tableau</span>
+          <span class="skill-tag">Calculated Fields · LODs</span>
+          <span class="skill-tag">Python ETL</span>
+          <span class="skill-tag">SQLite Star Schema</span>
+          <span class="skill-tag">Time-based Filtering</span>
+          <span class="skill-tag">Dashboard UX Design</span>
+        </div>
+
+        <div class="viz-toggle desktop-only" role="group" aria-label="Choose a dashboard">
+          <button type="button" class="viz-toggle-btn" data-view="Wrapped" aria-pressed="true">Wrapped</button>
+          <button type="button" class="viz-toggle-btn" data-view="Interactions" aria-pressed="false">Interactions</button>
+        </div>
+        <div class="tableau-wrap desktop-only">
+          <div class="viz-view" data-view="Wrapped"></div>
+          <div class="viz-view" data-view="Interactions" hidden></div>
+        </div>
+        <a class="mobile-link mobile-only viz-mobile-link" href="https://public.tableau.com/app/profile/barnaby.pinkerton/viz/AppleMusicHistoricalAnalysis/Wrapped" target="_blank" rel="noopener noreferrer">View Wrapped on Tableau Public →</a>
+        <a class="mobile-link mobile-only viz-mobile-link" href="https://public.tableau.com/app/profile/barnaby.pinkerton/viz/AppleMusicHistoricalAnalysis/Interactions" target="_blank" rel="noopener noreferrer">View Interactions on Tableau Public →</a>
+
+        <a href="https://public.tableau.com/app/profile/barnaby.pinkerton/viz/AppleMusicHistoricalAnalysis/Wrapped" target="_blank" rel="noopener noreferrer" class="card-link" id="viz_full_link">Open full dashboard in Tableau Public →</a>
+      </section>
+
+      <section class="card reveal" id="discogs">
+        <h2>Discogs Recommendation Model</h2>
+        <div class="card-meta">Personal · Machine Learning · 2025–26</div>
+        <p>A personalised vinyl recommender for underground electronic music, built on the full Discogs catalog (API/Data dumps). It syncs my collection and wantlist, builds a candidate pool from label, artist and style affinity, then re-ranks by sound: 500 candidates are screened on short audio excerpts pulled from YouTube, and the top 40 are confirmed on full tracks with EffNet embeddings – so picks actually sound like what I own, not just what's tagged similarly. It runs itself weekly and emails me a review list; community-hype caps keep it underground.</p>
+
+        <div class="skills-list">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">Discogs API</span>
+          <span class="skill-tag">Graph-based Affinity Scoring</span>
+          <span class="skill-tag">Essentia EffNet Audio Embeddings</span>
+          <span class="skill-tag">Cosine Similarity</span>
+        </div>
+
+        <div class="reader-frame desktop-only">
+          <iframe src="/notebooks/vinyl-profile.html" loading="lazy" title="Vinyl collection profile notebook"></iframe>
+        </div>
+        <a class="mobile-link mobile-only" href="/notebooks/vinyl-profile.html" target="_blank" rel="noopener noreferrer">View collection profile →</a>
+
+        <a href="https://github.com/barneypinkerton/discogs-ml" target="_blank" rel="noopener noreferrer" class="card-link">View project on GitHub →</a>
+      </section>
+
+      <section class="card reveal" id="aandr-ml">
+        <h2>Taste-Based A&amp;R Scouting</h2>
+        <div class="card-meta">Grant-Funded Research · Machine Learning · 2026–27</div>
+        <p>An A&amp;R scouting tool that listens before it looks at the numbers. Every morning it pulls the fastest-growing emerging artists from Chartmetric's API, fetches their top songs from Apple Music, and ranks them by how closely they sound like a label's taste – three playlists covering heavy, indie and experimental – using EffNet audio embeddings. A daily blind listening test mixes its picks with random artists to check whether it actually finds music I like; a four-week study is running now.</p>
+
+        <div class="skills-list">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">Chartmetric API</span>
+          <span class="skill-tag">Apple Music API</span>
+          <span class="skill-tag">Essentia EffNet Audio Embeddings</span>
+          <span class="skill-tag">SQLite</span>
+          <span class="skill-tag">Blind Evaluation Design</span>
+        </div>
+
+        <p class="embed-caption">Liking an artist from a blind test means adding one of their songs to this playlist – the next morning's run reads it:</p>
+        <div class="playlist-frame desktop-only">
+          <iframe src="https://embed.music.apple.com/us/playlist/new-music/pl.u-6mo4z54FB6P1k34" loading="lazy" title="&quot;new music&quot; – songs liked from the blind tests"
+            allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write"
+            sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"></iframe>
+        </div>
+        <a class="mobile-link mobile-only" href="https://music.apple.com/us/playlist/new-music/pl.u-6mo4z54FB6P1k34" target="_blank" rel="noopener noreferrer">Listen to the "new music" playlist →</a>
+
+        <a href="https://github.com/barneypinkerton/aandr-ml" target="_blank" rel="noopener noreferrer" class="card-link">View project on GitHub →</a>
+      </section>
+
+      <section class="card reveal" id="shazam-clap">
+        <h2>Evaluating Shazam-Style Fingerprinting and CLAP Audio Embeddings Under Degraded Conditions</h2>
+        <div class="card-meta">NYU Group Project · Deep Learning · 2026</div>
+        <p>A head-to-head between Shazam's fingerprinting and LAION-CLAP's neural embeddings, stress-tested on ~18k degraded GTZAN tracks – noise, pitch shifts, lo-fi filtering, the works. Turns out pitch-shifting breaks both music-tuned models, while the generalist CLAP – never built for music at all – comes out on top.</p>
+
+        <div class="skills-list">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">LAION-CLAP</span>
+          <span class="skill-tag">PyTorch</span>
+          <span class="skill-tag">Librosa</span>
+          <span class="skill-tag">DSP · Spectrogram Analysis</span>
+          <span class="skill-tag">Cosine Similarity</span>
+        </div>
+
+        <div class="reader-frame desktop-only">
+          <iframe src="/notebooks/analysis.html" loading="lazy" title="Shazam vs CLAP analysis notebook"></iframe>
+        </div>
+        <a class="mobile-link mobile-only" href="/notebooks/analysis.html" target="_blank" rel="noopener noreferrer">View notebook →</a>
+
+        <a href="https://github.com/barneypinkerton/Shazam-CLAP-Embedding-Analysis" target="_blank" rel="noopener noreferrer" class="card-link">View project on GitHub →</a>
+      </section>
       </div>
-
-      <a href="https://github.com/barneypinkerton/aandr-ml" target="_blank" rel="noopener noreferrer" class="card-link">View project on GitHub →</a>
-    </div>
-
-    <div class="card reveal">
-      <h2>Evaluating Shazam-Style Fingerprinting and CLAP Audio Embeddings Under Degraded Conditions</h2>
-      <div class="card-meta">NYU Group Project · Deep Learning · 2026</div>
-      <p>A head-to-head between Shazam's fingerprinting and LAION-CLAP's neural embeddings, stress-tested on ~18k degraded GTZAN tracks – noise, pitch shifts, lo-fi filtering, the works. Turns out pitch-shifting breaks both music-tuned models, while the generalist CLAP – never built for music at all – comes out on top.</p>
-
-      <div class="skills-list">
-        <span class="skill-tag">Python</span>
-        <span class="skill-tag">LAION-CLAP</span>
-        <span class="skill-tag">PyTorch</span>
-        <span class="skill-tag">Librosa</span>
-        <span class="skill-tag">DSP · Spectrogram Analysis</span>
-        <span class="skill-tag">Cosine Similarity</span>
-      </div>
-
-      <div class="reader-frame desktop-only">
-        <iframe src="/notebooks/analysis.html" loading="lazy" title="Shazam vs CLAP analysis notebook"></iframe>
-      </div>
-      <a class="mobile-link mobile-only" href="/notebooks/analysis.html" target="_blank" rel="noopener noreferrer">View notebook →</a>
-
-      <a href="https://github.com/barneypinkerton/Shazam-CLAP-Embedding-Analysis" target="_blank" rel="noopener noreferrer" class="card-link">View project on GitHub →</a>
-    </div>
-
-    <div class="card reveal">
-      <h2>Discogs Recommendation Model</h2>
-      <div class="card-meta">Personal · Machine Learning · 2025–26</div>
-      <p>A personalised vinyl recommender for underground electronic music, built on the full Discogs catalog (API/Data dumps). It syncs my collection and wantlist, builds a candidate pool from label, artist and style affinity, then re-ranks by sound: 500 candidates are screened on short audio excerpts pulled from YouTube, and the top 40 are confirmed on full tracks with EffNet embeddings – so picks actually sound like what I own, not just what's tagged similarly. It runs itself weekly and emails me a review list; community-hype caps keep it underground.</p>
-
-      <div class="skills-list">
-        <span class="skill-tag">Python</span>
-        <span class="skill-tag">Discogs API</span>
-        <span class="skill-tag">Graph-based Affinity Scoring</span>
-        <span class="skill-tag">Essentia EffNet Audio Embeddings</span>
-        <span class="skill-tag">Cosine Similarity</span>
-      </div>
-
-      <div class="reader-frame desktop-only">
-        <iframe src="/notebooks/vinyl-profile.html" loading="lazy" title="Vinyl collection profile notebook"></iframe>
-      </div>
-      <a class="mobile-link mobile-only" href="/notebooks/vinyl-profile.html" target="_blank" rel="noopener noreferrer">View collection profile →</a>
-
-      <a href="https://github.com/barneypinkerton/discogs-ml" target="_blank" rel="noopener noreferrer" class="card-link">View project on GitHub →</a>
-    </div>
-
-    <div class="card reveal">
-      <h2>Apple Music Listening Analytics Dashboard</h2>
-      <div class="card-meta">Personal · Data Visualisation · 2025–26</div>
-      <p>My own "Wrapped", going back to 2017. Apple's data export is merged monthly into a SQLite star-schema warehouse (re-runnable, with guards against losing history), then flattened for a Tableau Public (i.e., free tier with limited functionality) dashboard: top songs, artists, albums and genres for any year or month against the one before, plus how I actually listen – skips, shuffle, completion and playlists by hour. Happy clicking!</p>
-
-      <div class="skills-list">
-        <span class="skill-tag">Tableau</span>
-        <span class="skill-tag">Calculated Fields · LODs</span>
-        <span class="skill-tag">Python ETL</span>
-        <span class="skill-tag">SQLite Star Schema</span>
-        <span class="skill-tag">Time-based Filtering</span>
-        <span class="skill-tag">Dashboard UX Design</span>
-      </div>
-
-      <div class="viz-toggle desktop-only" role="group" aria-label="Choose a dashboard">
-        <button type="button" class="viz-toggle-btn" data-view="Wrapped" aria-pressed="true">Wrapped</button>
-        <button type="button" class="viz-toggle-btn" data-view="Interactions" aria-pressed="false">Interactions</button>
-      </div>
-      <div class="tableau-wrap desktop-only">
-        <div class="viz-view" data-view="Wrapped"></div>
-        <div class="viz-view" data-view="Interactions" hidden></div>
-      </div>
-      <a class="mobile-link mobile-only viz-mobile-link" href="https://public.tableau.com/app/profile/barnaby.pinkerton/viz/AppleMusicHistoricalAnalysis/Wrapped" target="_blank" rel="noopener noreferrer">View Wrapped on Tableau Public →</a>
-      <a class="mobile-link mobile-only viz-mobile-link" href="https://public.tableau.com/app/profile/barnaby.pinkerton/viz/AppleMusicHistoricalAnalysis/Interactions" target="_blank" rel="noopener noreferrer">View Interactions on Tableau Public →</a>
-
-      <a href="https://public.tableau.com/app/profile/barnaby.pinkerton/viz/AppleMusicHistoricalAnalysis/Wrapped" target="_blank" rel="noopener noreferrer" class="card-link" id="viz_full_link">Open full dashboard in Tableau Public →</a>
     </div>
   </div>
 </BaseLayout>
+
+<script>
+  // Contents sidebar: mark the project currently in view.
+  const tocLinks = Array.from(document.querySelectorAll('.projects-toc a'));
+  const sections = tocLinks.map((a) => document.querySelector(a.getAttribute('href')));
+  function markCurrent() {
+    const line = window.innerHeight * 0.3;
+    let current = sections[0];
+    for (const sec of sections) {
+      if (sec && sec.getBoundingClientRect().top <= line) current = sec;
+    }
+    tocLinks.forEach((a, i) => {
+      if (sections[i] === current) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('scroll', markCurrent, { passive: true });
+  window.addEventListener('resize', markCurrent);
+  markCurrent();
+</script>
 
 <script>
   // Tableau embed: desktop only (hidden below 768px), loaded once the viewport is wide enough.
@@ -189,6 +231,88 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 </script>
 
 <style>
+  .projects-layout {
+    display: grid;
+    grid-template-columns: 190px minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
+  }
+
+  .projects-toc {
+    position: sticky;
+    top: calc(var(--nav-height) + 24px);
+  }
+
+  .projects-toc-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #94a3b8;
+    margin: 0 0 10px;
+  }
+
+  .projects-toc ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-left: 2px solid #e2e8f0;
+  }
+
+  .projects-toc a {
+    display: block;
+    margin-left: -2px;
+    padding: 7px 0 7px 14px;
+    border-left: 2px solid transparent;
+    font-size: 0.9rem;
+    line-height: 1.35;
+    color: #64748b;
+    text-decoration: none;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .projects-toc a:hover { color: #0f172a; }
+
+  .projects-toc a[aria-current="true"] {
+    color: #0f172a;
+    font-weight: 600;
+    border-left-color: #475569;
+  }
+
+  .projects-list .card { scroll-margin-top: calc(var(--nav-height) + 24px); }
+
+  @media (max-width: 960px) {
+    .projects-layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .projects-toc { position: static; margin-bottom: 28px; }
+    .projects-toc-title { display: none; }
+    .projects-toc ol { display: flex; flex-wrap: wrap; gap: 8px; border-left: 0; }
+    .projects-toc a {
+      margin: 0;
+      padding: 5px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      font-size: 0.82rem;
+    }
+    .projects-toc a[aria-current="true"] { border-color: #475569; }
+  }
+
+  .embed-caption {
+    color: #64748b;
+    font-size: 0.9rem;
+    margin: 0 0 10px;
+  }
+
+  .playlist-frame iframe {
+    display: block;
+    width: 100%;
+    max-width: 660px;
+    height: 450px;
+    border: 0;
+    border-radius: 10px;
+    overflow: hidden;
+    background: transparent;
+  }
+
   .skills-list {
     display: flex;
     flex-wrap: wrap;

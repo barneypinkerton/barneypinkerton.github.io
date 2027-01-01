@@ -221,6 +221,10 @@ ul { margin: 0; padding: 0; }
   transform: translateY(-5px);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     transition-duration: 0.01ms !important;
