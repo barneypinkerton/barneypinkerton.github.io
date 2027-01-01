@@ -3,10 +3,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 <BaseLayout title="Projects — Barney Pinkerton">
   <div class="page-content">
+    <div class="projects-layout">
     <h1>Projects</h1>
     <p class="page-intro">A selection of technical projects involving machine learning, dashboard analytics, and predictive modelling. Each card includes a short description, a skills snapshot, and a link to explore the full work.</p>
 
-    <div class="projects-layout">
       <nav class="projects-toc" aria-label="Projects">
         <div class="projects-toc-inner">
         <p class="projects-toc-title">Contents</p>
@@ -234,8 +234,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <style>
   /* Cards keep the full content width. On wide screens the contents sit in the empty left
-     margin, outside the content column; otherwise they're a row of links above the cards. */
-  .projects-layout { position: relative; }
+     margin, level with the page title, and stay in view while scrolling; otherwise they're a
+     row of links between the intro and the cards. */
+  .projects-layout {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .projects-layout > h1 { order: 1; }
+  .projects-layout > .page-intro { order: 2; }
+  .projects-layout > .projects-toc { order: 3; }
+  .projects-layout > .projects-list { order: 4; }
 
   .projects-toc { margin-bottom: 28px; }
 
@@ -285,6 +295,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     .projects-toc-inner {
       position: sticky;
       top: calc(var(--nav-height) + 24px);
+      padding-top: 0.55rem; /* lines "Contents" up with the title's text */
     }
 
     .projects-toc-title {
