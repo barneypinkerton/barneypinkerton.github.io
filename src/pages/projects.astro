@@ -354,7 +354,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   .playlist-frame iframe {
     display: block;
     width: 100%; /* fill the card; Apple's player adapts to the width */
-    height: 540px;
+    height: 450px; /* Apple's player draws at a fixed ~450px; a taller frame only adds blank space */
     border: 0;
     border-radius: 10px;
     overflow: hidden;
