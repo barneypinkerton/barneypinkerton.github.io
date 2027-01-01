@@ -7,6 +7,23 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <p class="page-intro">A selection of technical projects involving machine learning, dashboard analytics, and predictive modelling. Each card includes a short description, a skills snapshot, and a link to explore the full work.</p>
 
     <div class="card reveal">
+      <h2>Taste-Based A&amp;R Scouting</h2>
+      <div class="card-meta">Grant-Funded Research · Machine Learning · 2026–27</div>
+      <p>An A&amp;R scouting tool that listens before it looks at the numbers. Every morning it pulls the fastest-growing emerging artists from Chartmetric's API, fetches their top songs from Apple Music, and ranks them by how closely they sound like a label's taste – three playlists covering heavy, indie and experimental – using EffNet audio embeddings. A daily blind listening test mixes its picks with random artists to check whether it actually finds music I like; a four-week study is running now.</p>
+
+      <div class="skills-list">
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">Chartmetric API</span>
+        <span class="skill-tag">Apple Music API</span>
+        <span class="skill-tag">Essentia EffNet Audio Embeddings</span>
+        <span class="skill-tag">SQLite</span>
+        <span class="skill-tag">Blind Evaluation Design</span>
+      </div>
+
+      <a href="https://github.com/barneypinkerton/aandr-ml" target="_blank" rel="noopener noreferrer" class="card-link">View project on GitHub →</a>
+    </div>
+
+    <div class="card reveal">
       <h2>Evaluating Shazam-Style Fingerprinting and CLAP Audio Embeddings Under Degraded Conditions</h2>
       <div class="card-meta">NYU Group Project · Deep Learning · 2026</div>
       <p>A head-to-head between Shazam's fingerprinting and LAION-CLAP's neural embeddings, stress-tested on ~18k degraded GTZAN tracks – noise, pitch shifts, lo-fi filtering, the works. Turns out pitch-shifting breaks both music-tuned models, while the generalist CLAP – never built for music at all – comes out on top.</p>
@@ -30,8 +47,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
     <div class="card reveal">
       <h2>Discogs Recommendation Model</h2>
-      <div class="card-meta">Personal · Machine Learning · 2025</div>
-      <p>A personalised vinyl recommender built on the full Discogs catalog (API/Data dumps). It syncs my collection and wantlist, builds a candidate pool from label and artist affinity, then re-ranks using audio embeddings pulled from YouTube – so picks actually sound like what I own, not just what's tagged similarly. Community-hype caps keep it underground.</p>
+      <div class="card-meta">Personal · Machine Learning · 2025–26</div>
+      <p>A personalised vinyl recommender for underground electronic music, built on the full Discogs catalog (API/Data dumps). It syncs my collection and wantlist, builds a candidate pool from label, artist and style affinity, then re-ranks by sound: 500 candidates are screened on short audio excerpts pulled from YouTube, and the top 40 are confirmed on full tracks with EffNet embeddings – so picks actually sound like what I own, not just what's tagged similarly. It runs itself weekly and emails me a review list; community-hype caps keep it underground.</p>
 
       <div class="skills-list">
         <span class="skill-tag">Python</span>
@@ -51,49 +68,58 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
     <div class="card reveal">
       <h2>Apple Music Listening Analytics Dashboard</h2>
-      <div class="card-meta">Personal · Data Visualisation · 2025</div>
-      <p>A Tableau Public (i.e., free tier with limited functionality) dashboard visualising my listening habits across songs, artists, albums, and genres. Includes parameters, ranking logic, calculated fields, and an integrated UX-focused layout for fun/dynamic analysis – happy clicking!</p>
+      <div class="card-meta">Personal · Data Visualisation · 2025–26</div>
+      <p>My own "Wrapped", going back to 2017. Apple's data export is merged monthly into a SQLite star-schema warehouse (re-runnable, with guards against losing history), then flattened for a Tableau Public (i.e., free tier with limited functionality) dashboard: top songs, artists, albums and genres for any year or month against the one before, plus how I actually listen – skips, shuffle, completion and playlists by hour. Happy clicking!</p>
 
       <div class="skills-list">
         <span class="skill-tag">Tableau</span>
         <span class="skill-tag">Calculated Fields · LODs</span>
         <span class="skill-tag">Python ETL</span>
+        <span class="skill-tag">SQLite Star Schema</span>
         <span class="skill-tag">Time-based Filtering</span>
         <span class="skill-tag">Dashboard UX Design</span>
       </div>
 
-      <div class="tableau-wrap desktop-only">
-        <div id="viz_apple_music"></div>
+      <div class="viz-toggle desktop-only" role="group" aria-label="Choose a dashboard">
+        <button type="button" class="viz-toggle-btn" data-view="Wrapped" aria-pressed="true">Wrapped</button>
+        <button type="button" class="viz-toggle-btn" data-view="Interactions" aria-pressed="false">Interactions</button>
       </div>
-      <a class="mobile-link mobile-only" href="https://public.tableau.com/app/profile/barnaby.pinkerton/viz/AppleMusicHistoricalAnalysis/Wrapped" target="_blank" rel="noopener noreferrer">View dashboard on Tableau Public →</a>
+      <div class="tableau-wrap desktop-only">
+        <div class="viz-view" data-view="Wrapped"></div>
+        <div class="viz-view" data-view="Interactions" hidden></div>
+      </div>
+      <a class="mobile-link mobile-only viz-mobile-link" href="https://public.tableau.com/app/profile/barnaby.pinkerton/viz/AppleMusicHistoricalAnalysis/Wrapped" target="_blank" rel="noopener noreferrer">View Wrapped on Tableau Public →</a>
+      <a class="mobile-link mobile-only viz-mobile-link" href="https://public.tableau.com/app/profile/barnaby.pinkerton/viz/AppleMusicHistoricalAnalysis/Interactions" target="_blank" rel="noopener noreferrer">View Interactions on Tableau Public →</a>
 
-      <a href="https://public.tableau.com/app/profile/barnaby.pinkerton/viz/AppleMusicHistoricalAnalysis/Wrapped" target="_blank" rel="noopener noreferrer" class="card-link">Open full dashboard in Tableau Public →</a>
+      <a href="https://public.tableau.com/app/profile/barnaby.pinkerton/viz/AppleMusicHistoricalAnalysis/Wrapped" target="_blank" rel="noopener noreferrer" class="card-link" id="viz_full_link">Open full dashboard in Tableau Public →</a>
     </div>
   </div>
 </BaseLayout>
 
 <script>
   // Tableau embed: desktop only (hidden below 768px), loaded once the viewport is wide enough.
+  // Two dashboards from the same published workbook; a toggle switches between them. Each view is
+  // embedded the first time it's chosen and kept afterwards, so switching back keeps its filters.
   const desktop = window.matchMedia('(min-width: 769px)');
 
-  // The dashboard has a fixed 1200x900 layout (+ ~27px toolbar), wider than the card,
-  // so render it at native size and scale it down to fit the available width.
+  const WORKBOOK = 'AppleMusicHistoricalAnalysis';
+  const PUBLIC_URL = 'https://public.tableau.com/app/profile/barnaby.pinkerton/viz/AppleMusicHistoricalAnalysis/';
+
+  // Both dashboards have a fixed 1200x900 layout (+ ~27px toolbar), wider than the card,
+  // so render at native size and scale down to fit the available width.
   const VIZ_W = 1200;
   const VIZ_H = 927;
 
   function fitTableau() {
     const wrap = document.querySelector('.tableau-wrap');
-    const container = document.getElementById('viz_apple_music');
-    if (!wrap || !container || !wrap.clientWidth) return;
+    if (!wrap || !wrap.clientWidth) return;
     const scale = Math.min(1, wrap.clientWidth / VIZ_W);
-    container.style.transform = 'scale(' + scale + ')';
+    wrap.querySelectorAll('.viz-view').forEach((v) => { v.style.transform = 'scale(' + scale + ')'; });
     wrap.style.height = Math.ceil(VIZ_H * scale) + 'px';
   }
 
-  function loadTableau() {
-    const container = document.getElementById('viz_apple_music');
-    if (!container || container.childElementCount) return;
-
+  function embedView(container) {
+    if (container.childElementCount) return;
     const obj = document.createElement('object');
     obj.className = 'tableauViz';
     obj.style.cssText = 'width:' + VIZ_W + 'px;height:' + VIZ_H + 'px;';
@@ -102,7 +128,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       host_url: 'https%3A%2F%2Fpublic.tableau.com%2F',
       embed_code_version: '3',
       site_root: '',
-      name: 'AppleMusicHistoricalAnalysis/Wrapped',
+      name: WORKBOOK + '/' + container.dataset.view,
       tabs: 'no',
       toolbar: 'yes',
       animate_transition: 'yes',
@@ -120,12 +146,35 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       obj.appendChild(p);
     }
     container.appendChild(obj);
-    fitTableau();
-    window.addEventListener('resize', fitTableau);
 
+    // Tableau's loader renders the <object>s that exist when it runs, so it's added once per view
+    // (this is how Tableau's own embed code handles several vizzes on one page).
     const s = document.createElement('script');
     s.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
     document.body.appendChild(s);
+  }
+
+  function showView(view) {
+    document.querySelectorAll('.viz-view').forEach((v) => {
+      const active = v.dataset.view === view;
+      v.hidden = !active;
+      if (active) embedView(v);
+    });
+    document.querySelectorAll('.viz-toggle-btn').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.view === view));
+    });
+    const link = document.getElementById('viz_full_link');
+    if (link) link.href = PUBLIC_URL + view;
+    fitTableau();
+  }
+
+  function loadTableau() {
+    if (document.querySelector('.viz-view object')) return;
+    document.querySelectorAll('.viz-toggle-btn').forEach((b) => {
+      b.addEventListener('click', () => showView(b.dataset.view));
+    });
+    showView('Wrapped');
+    window.addEventListener('resize', fitTableau);
   }
 
   if (desktop.matches) {
@@ -192,8 +241,50 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     overflow: hidden;
   }
 
-  #viz_apple_music {
+  .viz-view {
     width: 1200px;
     transform-origin: top left;
+  }
+
+  .viz-view[hidden] { display: none; }
+
+  @media (max-width: 768px) {
+    .viz-mobile-link { display: block; margin-bottom: 8px; }
+  }
+
+  .viz-toggle {
+    display: inline-flex;
+    gap: 4px;
+    padding: 4px;
+    margin: 0 0 12px;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 999px;
+  }
+
+  .viz-toggle-btn {
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #475569;
+    background: transparent;
+    border: 0;
+    border-radius: 999px;
+    padding: 6px 16px;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .viz-toggle-btn:hover { color: #0f172a; }
+
+  .viz-toggle-btn[aria-pressed="true"] {
+    background: #fff;
+    color: #0f172a;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+  }
+
+  .viz-toggle-btn:focus-visible {
+    outline: 2px solid #475569;
+    outline-offset: 2px;
   }
 </style>
