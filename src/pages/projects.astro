@@ -23,7 +23,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <section class="card reveal" id="apple-music">
         <h2>Apple Music Listening Analytics Dashboard</h2>
         <div class="card-meta">Personal · Data Visualisation · 2025–26</div>
-        <p>My own "Wrapped", going back to 2017, along with an "Interactions" view. Apple's data export is merged monthly into a SQLite star-schema warehouse (re-runnable, with guards against losing history), then flattened for a Tableau Public (i.e., free tier with limited functionality) dashboard: top songs, artists, albums and genres for any year or month against the one before, plus how I actually listen – skips, shuffle, completion and playlists by hour. Happy clicking!</p>
+        <p>My own 'Wrapped' — covering 10 years of listening — along with an 'Interactions' view. Apple's data export is merged monthly into a SQLite database, then flattened for a Tableau dashboard: top songs, artists, albums and genres for any year or month, plus how I actually listen – skips, shuffle, completion and playlists by hour. Happy clicking!</p>
 
         <div class="skills-list">
           <span class="skill-tag">Tableau</span>
@@ -51,7 +51,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <section class="card reveal" id="discogs">
         <h2>Discogs Recommendation Model</h2>
         <div class="card-meta">Personal · Machine Learning · 2025–26</div>
-        <p>A personalised vinyl recommender for underground electronic music, built on the full Discogs catalog (API/Data dumps). It syncs my collection and wantlist, builds a candidate pool from label, artist and style affinity, then re-ranks by sound: 500 candidates are screened on short audio excerpts pulled from YouTube, and the top 40 are confirmed on full tracks with EffNet embeddings – so picks actually sound like what I own, not just what's tagged similarly. It runs itself weekly and emails me a review list; community-hype caps keep it underground.</p>
+        <p>A personalised vinyl recommender for underground electronic music, built on the full Discogs catalog (API/Data dumps). It syncs my collection and wantlist, builds a candidate pool from label, artist and style affinity, then re-ranks by sound: 500 candidates are screened on short audio excerpts pulled from YouTube, and the top 40 are confirmed on full tracks with EffNet embeddings – so picks actually sound like what I own, not just what's tagged similarly. It runs itself weekly and emails me a review list; community have/want caps keep it underground.</p>
 
         <div class="skills-list">
           <span class="skill-tag">Python</span>
@@ -72,7 +72,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <section class="card reveal" id="aandr-ml">
         <h2>Taste-Based A&amp;R Scouting</h2>
         <div class="card-meta">Grant-Funded Research · Machine Learning · 2026–27</div>
-        <p>An A&amp;R scouting tool that listens before it looks at the numbers. Every morning it pulls the fastest-growing emerging artists from Chartmetric's API, fetches their top songs from Apple Music, and ranks them by how closely they sound three taste profiles covering heavy, alternative and folk – using EffNet audio embeddings. A daily blind listening test mixes its picks with random artists to check whether it actually finds music I like; a four-week study is running now. Below are some of the artists I've picked up so far!</p>
+        <p>An A&amp;R scouting tool that listens and looks at the numbers. Every morning it pulls the fastest-growing emerging artists from Chartmetric's API, fetches their top songs from Apple Music, and ranks them by how closely they sound to three taste profiles covering heavy, alternative and folk – using EffNet audio embeddings. A daily blind listening test mixes its picks with random artists to check whether it actually finds music I like; a four-week study is running now. Below are some of the artists I've picked up so far!</p>
 
         <div class="skills-list">
           <span class="skill-tag">Python</span>
