@@ -23,7 +23,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <section class="card reveal" id="apple-music">
         <h2>Apple Music Listening Analytics Dashboard</h2>
         <div class="card-meta">Personal · Data Visualisation · 2025–26</div>
-        <p>My own 'Wrapped' — covering 10 years of listening — along with an 'Interactions' view. Apple's data export is merged monthly into a SQLite database, then flattened for a Tableau dashboard: top songs, artists, albums and genres for any year or month, plus how I actually listen – skips, shuffle, completion and playlists by hour. Happy clicking!</p>
+        <p>My own 'Wrapped' — covering 10 years of listening — along with an 'Interactions' view. Apple's data export is merged monthly into a SQLite database, then flattened for a Tableau dashboard: top songs, artists, albums and genres for any year or month, plus how I actually listen — skips, shuffle, completion and playlists by hour. Happy clicking!</p>
 
         <div class="skills-list">
           <span class="skill-tag">Tableau</span>
@@ -51,7 +51,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <section class="card reveal" id="discogs">
         <h2>Discogs Recommendation Model</h2>
         <div class="card-meta">Personal · Machine Learning · 2025–26</div>
-        <p>A personalised vinyl recommender for underground electronic music, built on the full Discogs catalog (API/Data dumps). It syncs my collection and wantlist, builds a candidate pool from label, artist and style affinity, then re-ranks by sound: 500 candidates are screened on short audio excerpts pulled from YouTube, and the top 40 are confirmed on full tracks with EffNet embeddings – so picks actually sound like what I own, not just what's tagged similarly. It runs itself weekly and emails me a review list; community have/want caps keep it underground.</p>
+        <p>A personalised vinyl recommender for underground electronic music, built on the full Discogs catalog (API/Data dumps). It syncs my collection and wantlist, builds a candidate pool from label, artist and style affinity, then re-ranks by sound: 500 candidates are screened on short audio excerpts pulled from YouTube, and the top 40 are confirmed on full tracks with EffNet embeddings — so picks actually sound like what I own, not just what's tagged similarly. It runs itself weekly and emails me a review list; community have/want caps keep it underground.</p>
 
         <div class="skills-list">
           <span class="skill-tag">Python</span>
@@ -72,7 +72,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <section class="card reveal" id="aandr-ml">
         <h2>Taste-Based A&amp;R Scouting</h2>
         <div class="card-meta">Grant-Funded Research · Machine Learning · 2026–27</div>
-        <p>An A&amp;R scouting tool that listens and looks at the numbers. Every morning it pulls the fastest-growing emerging artists from Chartmetric's API, fetches their top songs from Apple Music, and ranks them by how closely they sound to three taste profiles covering heavy, alternative and folk – using EffNet audio embeddings. A daily blind listening test mixes its picks with random artists to check whether it actually finds music I like; a four-week study is running now. Below are some of the artists I've picked up so far!</p>
+        <p>An A&amp;R scouting tool that listens and looks at the numbers. Every morning it pulls the fastest-growing emerging artists from Chartmetric's API, fetches their top songs from Apple Music, and ranks them by how closely they sound to three taste profiles covering heavy, alternative and folk — using EffNet audio embeddings. A daily blind listening test mixes its picks with random artists to check whether it actually finds music I like; a four-week study is running now. Below are some of the artists I've picked up so far!</p>
 
         <div class="skills-list">
           <span class="skill-tag">Python</span>
@@ -83,9 +83,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <span class="skill-tag">Blind Evaluation Design</span>
         </div>
 
-        <p class="embed-caption">Liking an artist from a blind test means adding one of their songs to this playlist – the next morning's run reads it:</p>
+        <p class="embed-caption">Liking an artist from a blind test means adding one of their songs to this playlist — the next morning's run reads it:</p>
         <div class="playlist-frame desktop-only">
-          <iframe src="https://embed.music.apple.com/us/playlist/new-music/pl.u-6mo4z54FB6P1k34" loading="lazy" title="&quot;new music&quot; – songs liked from the blind tests"
+          <iframe src="https://embed.music.apple.com/us/playlist/new-music/pl.u-6mo4z54FB6P1k34" loading="lazy" title="&quot;new music&quot; — songs liked from the blind tests"
             allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write"
             sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"></iframe>
         </div>
@@ -97,7 +97,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <section class="card reveal" id="shazam-clap">
         <h2>Evaluating Shazam-Style Fingerprinting and CLAP Audio Embeddings Under Degraded Conditions</h2>
         <div class="card-meta">NYU Group Project · Deep Learning · 2026</div>
-        <p>A head-to-head between Shazam's fingerprinting and LAION-CLAP's neural embeddings, stress-tested on ~18k degraded GTZAN tracks – noise, pitch shifts, lo-fi filtering, the works. Turns out pitch-shifting breaks both music-tuned models, while the generalist CLAP – never built for music at all – comes out on top.</p>
+        <p>A head-to-head between Shazam's fingerprinting and LAION-CLAP's neural embeddings, stress-tested on ~18k degraded GTZAN tracks — noise, pitch shifts, lo-fi filtering, the works. Turns out pitch-shifting breaks both music-tuned models, while the generalist CLAP — never built for music at all — comes out on top.</p>
 
         <div class="skills-list">
           <span class="skill-tag">Python</span>
@@ -407,33 +407,32 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
   .viz-toggle {
     display: inline-flex;
-    gap: 4px;
-    padding: 4px;
+    gap: 3px;
+    padding: 3px;
     margin: 0 0 12px;
-    background: #f1f5f9;
-    border: 1px solid #cbd5e1;
-    border-radius: 999px;
+    background: #b4b4b4; /* same grey as the dashboards' header band */
+    border-radius: 2px;
   }
 
   .viz-toggle-btn {
     font: inherit;
     font-size: 0.85rem;
     font-weight: 500;
-    color: #475569;
+    color: #1e293b;
     background: transparent;
     border: 0;
-    border-radius: 999px;
+    border-radius: 2px;
     padding: 6px 16px;
     cursor: pointer;
     transition: background 0.2s ease, color 0.2s ease;
   }
 
-  .viz-toggle-btn:hover { color: #0f172a; }
+  .viz-toggle-btn:hover { background: rgba(255, 255, 255, 0.35); }
 
   .viz-toggle-btn[aria-pressed="true"] {
     background: #fff;
     color: #0f172a;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.15);
   }
 
   .viz-toggle-btn:focus-visible {
