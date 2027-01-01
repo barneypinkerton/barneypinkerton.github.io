@@ -72,7 +72,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <section class="card reveal" id="aandr-ml">
         <h2>Taste-Based A&amp;R Scouting</h2>
         <div class="card-meta">Grant-Funded Research · Machine Learning</div>
-        <p>An A&amp;R scouting tool that listens and looks at the numbers. Every morning it pulls the fastest-growing emerging artists from Chartmetric's API, fetches their top songs from Apple Music, and ranks them by how closely they sound to three taste profiles covering heavy, alternative and folk — using EffNet audio embeddings. A daily blind listening test mixes its picks with random artists to check whether it actually finds music I like; a four-week study is running now. Below are some of the artists I've picked up so far!</p>
+        <p>An A&amp;R scouting tool that listens and looks at the numbers. Every morning it pulls the fastest-growing emerging artists from Chartmetric's API, fetches their top songs from Apple Music, and ranks them by how closely they sound to three taste profiles — using EffNet audio embeddings. Each profile is a playlist of 20–30 songs I picked by hand: <strong>grit</strong> (heavy, stoner and hard guitar rock), <strong>alt</strong> (guitar indie and alternative) and <strong>eso</strong> (quiet and experimental). They're frozen for the length of the study, so you're hearing exactly what the model is listening for. A daily blind listening test mixes its picks with random artists to check whether it actually finds music I like; a four-week study is running now. Below are the three profiles, and some of the artists I've picked up so far!</p>
 
         <div class="skills-list">
           <span class="skill-tag">Python</span>
@@ -83,13 +83,22 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <span class="skill-tag">Blind Evaluation Design</span>
         </div>
 
-        <p class="embed-caption">Liking an artist from a blind test means adding one of their songs to this playlist — the next morning's run reads it:</p>
+        <p class="embed-caption">The three taste profiles, and "new music" — songs I've liked from the blind tests (the next morning's run reads it):</p>
+        <div class="viz-toggle desktop-only" role="group" aria-label="Choose a playlist">
+          <button type="button" class="playlist-btn" data-src="https://embed.music.apple.com/us/playlist/new-music/pl.u-6mo4z54FB6P1k34" aria-pressed="true">new music</button>
+          <button type="button" class="playlist-btn" data-src="https://embed.music.apple.com/us/playlist/grit/pl.u-LdbqDWmTxzWEmD5" aria-pressed="false">grit</button>
+          <button type="button" class="playlist-btn" data-src="https://embed.music.apple.com/us/playlist/alt/pl.u-PDb42NBTLgN6VWJ" aria-pressed="false">alt</button>
+          <button type="button" class="playlist-btn" data-src="https://embed.music.apple.com/us/playlist/eso/pl.u-Zmbl3zWT0qvDPWZ" aria-pressed="false">eso</button>
+        </div>
         <div class="playlist-frame desktop-only">
-          <iframe src="https://embed.music.apple.com/us/playlist/new-music/pl.u-6mo4z54FB6P1k34" loading="lazy" title="&quot;new music&quot; — songs liked from the blind tests"
+          <iframe id="playlist_embed" src="https://embed.music.apple.com/us/playlist/new-music/pl.u-6mo4z54FB6P1k34" loading="lazy" title="aandr-ml playlists: new music and the three taste profiles"
             allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write"
             sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation"></iframe>
         </div>
-        <a class="mobile-link mobile-only" href="https://music.apple.com/us/playlist/new-music/pl.u-6mo4z54FB6P1k34" target="_blank" rel="noopener noreferrer">Listen to the "new music" playlist →</a>
+        <a class="mobile-link mobile-only viz-mobile-link" href="https://music.apple.com/us/playlist/new-music/pl.u-6mo4z54FB6P1k34" target="_blank" rel="noopener noreferrer">Listen to "new music" →</a>
+        <a class="mobile-link mobile-only viz-mobile-link" href="https://music.apple.com/us/playlist/grit/pl.u-LdbqDWmTxzWEmD5" target="_blank" rel="noopener noreferrer">Listen to grit →</a>
+        <a class="mobile-link mobile-only viz-mobile-link" href="https://music.apple.com/us/playlist/alt/pl.u-PDb42NBTLgN6VWJ" target="_blank" rel="noopener noreferrer">Listen to alt →</a>
+        <a class="mobile-link mobile-only viz-mobile-link" href="https://music.apple.com/us/playlist/eso/pl.u-Zmbl3zWT0qvDPWZ" target="_blank" rel="noopener noreferrer">Listen to eso →</a>
 
         <a href="https://github.com/barneypinkerton/aandr-ml" target="_blank" rel="noopener noreferrer" class="card-link">View project on GitHub →</a>
       </section>
@@ -119,6 +128,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </div>
   </div>
 </BaseLayout>
+
+<script>
+  // aandr-ml card: switch the one Apple Music player between the four playlists.
+  const playlistFrame = document.getElementById('playlist_embed');
+  document.querySelectorAll('.playlist-btn').forEach((b) => {
+    b.addEventListener('click', () => {
+      if (playlistFrame && playlistFrame.src !== b.dataset.src) playlistFrame.src = b.dataset.src;
+      document.querySelectorAll('.playlist-btn').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+    });
+  });
+</script>
 
 <script>
   // Contents sidebar: mark the project currently in view.
@@ -414,7 +434,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     border-radius: 2px;
   }
 
-  .viz-toggle-btn {
+  .viz-toggle-btn,
+  .playlist-btn {
     font: inherit;
     font-size: 0.85rem;
     font-weight: 500;
@@ -427,15 +448,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     transition: background 0.2s ease, color 0.2s ease;
   }
 
-  .viz-toggle-btn:hover { background: rgba(255, 255, 255, 0.35); }
+  .viz-toggle-btn:hover,
+  .playlist-btn:hover { background: rgba(255, 255, 255, 0.35); }
 
-  .viz-toggle-btn[aria-pressed="true"] {
+  .viz-toggle-btn[aria-pressed="true"],
+  .playlist-btn[aria-pressed="true"] {
     background: #fff;
     color: #0f172a;
     box-shadow: 0 1px 2px rgba(15, 23, 42, 0.15);
   }
 
-  .viz-toggle-btn:focus-visible {
+  .viz-toggle-btn:focus-visible,
+  .playlist-btn:focus-visible {
     outline: 2px solid #475569;
     outline-offset: 2px;
   }
