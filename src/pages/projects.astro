@@ -8,6 +8,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
     <div class="projects-layout">
       <nav class="projects-toc" aria-label="Projects">
+        <div class="projects-toc-inner">
         <p class="projects-toc-title">Contents</p>
         <ol>
           <li><a href="#apple-music">Apple Music Dashboard</a></li>
@@ -15,6 +16,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <li><a href="#aandr-ml">Taste-Based A&amp;R</a></li>
           <li><a href="#shazam-clap">Shazam vs CLAP</a></li>
         </ol>
+        </div>
       </nav>
 
       <div class="projects-list">
@@ -231,40 +233,29 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 </script>
 
 <style>
-  .projects-layout {
-    display: grid;
-    grid-template-columns: 190px minmax(0, 1fr);
-    gap: 40px;
-    align-items: start;
-  }
+  /* Cards keep the full content width. On wide screens the contents sit in the empty left
+     margin, outside the content column; otherwise they're a row of links above the cards. */
+  .projects-layout { position: relative; }
 
-  .projects-toc {
-    position: sticky;
-    top: calc(var(--nav-height) + 24px);
-  }
+  .projects-toc { margin-bottom: 28px; }
 
-  .projects-toc-title {
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #94a3b8;
-    margin: 0 0 10px;
-  }
+  .projects-toc-title { display: none; }
 
   .projects-toc ol {
     list-style: none;
     margin: 0;
     padding: 0;
-    border-left: 2px solid #e2e8f0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
   }
 
   .projects-toc a {
     display: block;
-    margin-left: -2px;
-    padding: 7px 0 7px 14px;
-    border-left: 2px solid transparent;
-    font-size: 0.9rem;
+    padding: 5px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 999px;
+    font-size: 0.82rem;
     line-height: 1.35;
     color: #64748b;
     text-decoration: none;
@@ -276,24 +267,51 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   .projects-toc a[aria-current="true"] {
     color: #0f172a;
     font-weight: 600;
-    border-left-color: #475569;
+    border-color: #475569;
   }
 
   .projects-list .card { scroll-margin-top: calc(var(--nav-height) + 24px); }
 
-  @media (max-width: 960px) {
-    .projects-layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
-    .projects-toc { position: static; margin-bottom: 28px; }
-    .projects-toc-title { display: none; }
-    .projects-toc ol { display: flex; flex-wrap: wrap; gap: 8px; border-left: 0; }
-    .projects-toc a {
+  @media (min-width: 1600px) {
+    .projects-toc {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: calc(100% + 48px);
+      width: 190px;
       margin: 0;
-      padding: 5px 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 999px;
-      font-size: 0.82rem;
     }
-    .projects-toc a[aria-current="true"] { border-color: #475569; }
+
+    .projects-toc-inner {
+      position: sticky;
+      top: calc(var(--nav-height) + 24px);
+    }
+
+    .projects-toc-title {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #94a3b8;
+      margin: 0 0 10px;
+    }
+
+    .projects-toc ol {
+      display: block;
+      border-left: 2px solid #e2e8f0;
+    }
+
+    .projects-toc a {
+      margin-left: -2px;
+      padding: 7px 0 7px 14px;
+      border: 0;
+      border-left: 2px solid transparent;
+      border-radius: 0;
+      font-size: 0.9rem;
+    }
+
+    .projects-toc a[aria-current="true"] { border-left-color: #475569; }
   }
 
   .embed-caption {
