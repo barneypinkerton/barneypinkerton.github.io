@@ -12,8 +12,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <p class="projects-toc-title">Contents</p>
         <ol>
           <li><a href="#apple-music">Apple Music Dashboard</a></li>
-          <li><a href="#discogs">Discogs Recommender</a></li>
           <li><a href="#aandr-ml">Taste-Based A&amp;R</a></li>
+          <li><a href="#discogs">Discogs Recommender</a></li>
           <li><a href="#shazam-clap">Shazam vs CLAP</a></li>
         </ol>
         </div>
@@ -48,27 +48,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <a href="https://public.tableau.com/app/profile/barnaby.pinkerton/viz/AppleMusicHistoricalAnalysis/Wrapped" target="_blank" rel="noopener noreferrer" class="card-link" id="viz_full_link">Open full dashboard in Tableau Public →</a>
       </section>
 
-      <section class="card reveal" id="discogs">
-        <h2>Discogs Recommendation Model</h2>
-        <div class="card-meta">Personal · Machine Learning</div>
-        <p>A personalised vinyl recommender for underground electronic music, built on the full Discogs catalog (API/Data dumps). It syncs my collection and wantlist, builds a candidate pool from label, artist and style affinity, then re-ranks by sound: 500 candidates are screened on short audio excerpts pulled from YouTube, and the top 40 are confirmed on full tracks with EffNet embeddings — so picks actually sound like what I own, not just what's tagged similarly. It runs itself weekly and emails me a review list; community have/want caps keep it underground.</p>
-
-        <div class="skills-list">
-          <span class="skill-tag">Python</span>
-          <span class="skill-tag">Discogs API</span>
-          <span class="skill-tag">Graph-based Affinity Scoring</span>
-          <span class="skill-tag">Essentia EffNet Audio Embeddings</span>
-          <span class="skill-tag">Cosine Similarity</span>
-        </div>
-
-        <div class="reader-frame desktop-only">
-          <iframe src="/notebooks/vinyl-profile.html" loading="lazy" title="Vinyl collection profile notebook"></iframe>
-        </div>
-        <a class="mobile-link mobile-only" href="/notebooks/vinyl-profile.html" target="_blank" rel="noopener noreferrer">View collection profile →</a>
-
-        <a href="https://github.com/barneypinkerton/discogs-ml" target="_blank" rel="noopener noreferrer" class="card-link">View project on GitHub →</a>
-      </section>
-
       <section class="card reveal" id="aandr-ml">
         <h2>Taste-Based A&amp;R Scouting</h2>
         <div class="card-meta">Grant-Funded Research · Machine Learning</div>
@@ -101,6 +80,27 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <a class="mobile-link mobile-only viz-mobile-link" href="https://music.apple.com/us/playlist/new/pl.u-6mo4z54FB6P1k34" target="_blank" rel="noopener noreferrer">Listen to new →</a>
 
         <a href="https://github.com/barneypinkerton/aandr-ml" target="_blank" rel="noopener noreferrer" class="card-link">View project on GitHub →</a>
+      </section>
+
+      <section class="card reveal" id="discogs">
+        <h2>Discogs Recommendation Model</h2>
+        <div class="card-meta">Personal · Machine Learning</div>
+        <p>A personalised vinyl recommender for underground electronic music, built on the full Discogs catalog (API/Data dumps). It syncs my collection and wantlist, builds a candidate pool from label, artist and style affinity, then re-ranks by sound: 500 candidates are screened on short audio excerpts pulled from YouTube, and the top 40 are confirmed on full tracks with EffNet embeddings — so picks actually sound like what I own, not just what's tagged similarly. It runs itself weekly and emails me a review list; community have/want caps keep it underground.</p>
+
+        <div class="skills-list">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">Discogs API</span>
+          <span class="skill-tag">Graph-based Affinity Scoring</span>
+          <span class="skill-tag">Essentia EffNet Audio Embeddings</span>
+          <span class="skill-tag">Cosine Similarity</span>
+        </div>
+
+        <div class="reader-frame desktop-only">
+          <iframe src="/notebooks/vinyl-profile.html" loading="lazy" title="Vinyl collection profile notebook"></iframe>
+        </div>
+        <a class="mobile-link mobile-only" href="/notebooks/vinyl-profile.html" target="_blank" rel="noopener noreferrer">View collection profile →</a>
+
+        <a href="https://github.com/barneypinkerton/discogs-ml" target="_blank" rel="noopener noreferrer" class="card-link">View project on GitHub →</a>
       </section>
 
       <section class="card reveal" id="shazam-clap">
